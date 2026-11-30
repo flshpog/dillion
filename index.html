@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a14">
+<title>Dillion · the daily dive</title>
+<meta name="description" content="Seven prompts. Rare answers sink you deeper. One in a dillion.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 15'%3E%3Crect x='1' y='1' width='8' height='13' fill='%236fcf55'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-screen="home">
+
+  <!-- the water column: sky, boat, sea. It scrolls up as you sink. -->
+  <div id="world" aria-hidden="true">
+    <div id="sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="sun"></div></div>
+    <div id="boat"></div>
+    <div id="sea"><div id="fishes"></div><div id="zones"></div></div>
+  </div>
+  <div id="bubbles" aria-hidden="true"></div>
+  <div id="ruler" aria-hidden="true"><div id="ticks"></div><div id="you"><span>YOU</span><i></i></div></div>
+  <div id="pickle" aria-hidden="true"></div>
+
+  <button id="menu-btn" class="icon-btn" aria-label="Open menu"><svg viewBox="0 0 20 20" shape-rendering="crispEdges"><path d="M2 3h16v3H2zm0 6h16v3H2zm0 6h16v3H2z" fill="currentColor"/></svg></button>
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <h1 class="logo" data-text="DILLION">DILLION</h1>
+    <p class="tag">THE DAILY DIVE</p>
+    <p class="sub">7 prompts · 25 seconds each · rarer answers sink deeper</p>
+    <div class="home-dock">
+      <details class="howto"><summary>how to play</summary>
+        <p>You get a prompt. Type one answer before the air runs out. Everyday answers barely sink you. Weird, rare ones drag you down to the trench.</p>
+        <p>Every answer is something from our server, so don't bother googling.</p>
+      </details>
+      <button id="begin" class="big-btn">▼ BEGIN DESCENT ▼</button>
+      <p id="home-stat" class="home-stat"></p>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header id="hud" class="screen-hud">
+    <div class="pod"><span class="label">DEPTH</span><span id="depth-v" class="val cyan">0m</span></div>
+    <div class="pips-wrap"><div id="pips" class="pips"></div><span id="pips-label" class="pips-label">PROMPT 1 OF 7</span></div>
+    <div class="pod right"><span class="label">SCORE</span><span id="score-v" class="val pink">0</span></div>
+  </header>
+
+  <!-- PROMPT -->
+  <section id="play" class="screen">
+    <div id="card" class="card">
+      <div class="rnd" id="rnd">PROMPT 1 OF 7</div>
+      <div class="prompt" id="prompt"></div>
+      <div class="hint" id="hint">▼ rarer answers sink deeper ▼</div>
+    </div>
+    <div id="dock" class="dock">
+      <div class="timer" aria-live="off">
+        <svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle id="ring" class="ring" cx="22" cy="22" r="19"/></svg>
+        <span id="secs">25</span>
+      </div>
+      <div class="input-col">
+        <div id="msg" class="msg" role="status"></div>
+        <input id="answer" class="ds-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type one answer…" aria-label="Your answer">
+        <div class="drain"><i id="drain"></i></div>
+      </div>
+      <button id="dive" class="dive-btn">DIVE</button>
+    </div>
+  </section>
+
+  <!-- LANDING -->
+  <section id="landed" class="screen landed">
+    <div id="l-icon" class="l-icon"></div>
+    <div id="l-tier" class="l-tier">PLANKTON</div>
+    <div id="l-ans" class="l-ans"></div>
+    <div id="l-pts" class="l-pts"></div>
+    <div id="l-sub" class="l-sub"></div>
+    <button id="next" class="next-btn">DESCEND ▼</button>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="screen results">
+    <div class="res-in">
+      <div class="res-top"><h2 class="mini-logo" data-text="DILLION">DILLION</h2><span class="res-done">DIVE COMPLETE</span></div>
+      <div class="res-score"><span id="r-score">0</span><small id="r-depth">-0m</small></div>
+      <div id="r-verdict" class="r-verdict"></div>
+
+      <p class="fathom"><span>DIVE LOG</span><em>deeper = rarer</em></p>
+      <svg id="r-chart" class="chart" viewBox="0 0 420 190" role="img" aria-label="Depth reached on each prompt"></svg>
+
+      <p class="fathom"><span>THE BEARING</span></p>
+      <ul id="r-bearing" class="bearing"></ul>
+
+      <div class="btn-row"><button id="copy" class="big-btn pink">COPY RESULT</button><button id="share" class="big-btn dark">SHARE_</button></div>
+      <button id="again" class="big-btn cyan wide">DIVE AGAIN ∞</button>
+
+      <p class="fathom"><span>THE CATCH</span><em>tap a round for every answer</em></p>
+      <div id="r-catch" class="catch"></div>
+
+      <p class="fathom"><span>LOGBOOK</span></p>
+      <p id="r-log" class="logbook"></p>
+      <p class="foot">one in a dillion.</p>
+    </div>
+  </section>
+
+  <dialog id="menu"><div class="menu-panel">
+    <header><div><p class="eyebrow">DILLION</p><h2>Menu</h2></div><button id="menu-x" class="x" aria-label="Close">×</button></header>
+    <p class="fathom"><span>Dive in</span></p>
+    <button class="menu-item" data-go="home">▼ Daily dive</button>
+    <button class="menu-item" data-go="results">◎ Last dive</button>
+    <footer>one in a dillion.</footer>
+  </div></dialog>
+</div>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
